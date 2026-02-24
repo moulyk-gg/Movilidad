@@ -7,13 +7,13 @@
                     "start":  "nest start",
                     "start:dev":  "nest start --watch",
                     "start:prod":  "node dist/main",
-                    "start:deploy":  "prisma generate && prisma migrate deploy && npm run seed && node dist/main",
+                    "start:deploy":  "prisma generate && npm run build && prisma migrate deploy && npm run seed && node dist/main",
                     "lint":  "eslint \"src/**/*.ts\"",
                     "prisma:generate":  "prisma generate",
                     "prisma:migrate":  "prisma migrate dev",
                     "db:setup":  "prisma generate \u0026\u0026 prisma migrate deploy \u0026\u0026 npm run seed",
                     "db:reset":  "prisma migrate reset --force \u0026\u0026 npm run seed",
-                    "seed":  "ts-node prisma/seed.ts",
+                    "seed":  "node prisma/seed.js",
                     "test:e2e":  "jest --config ./test/jest-e2e.json"
                 },
     "dependencies":  {
