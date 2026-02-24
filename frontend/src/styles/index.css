@@ -1,0 +1,155 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --udec-primary: #007b3e;
+  --udec-dark: #00482b;
+  --udec-accent: #79c000;
+  --udec-teal: #00a99d;
+  --text-900: #1f2937;
+  --text-700: #334155;
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --card-bg: rgba(255, 255, 255, 0.86);
+  --card-border: rgba(34, 197, 94, 0.18);
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+body {
+  margin: 0;
+  font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f7f5 url('./fondo.png') no-repeat center center fixed;
+  background-size: cover;
+  color: #0f2f23;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: none;
+}
+
+body::after {
+  content: none;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--udec-teal);
+  outline-offset: 2px;
+}
+
+input,
+textarea,
+select {
+  border-color: rgba(148, 163, 184, 0.45);
+  color: var(--text-900);
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  border-color: rgba(34, 197, 94, 0.55);
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.15);
+}
+
+.card {
+  @apply rounded-3xl bg-white shadow-soft p-5 border border-gray-200;
+  box-shadow:
+    0 10px 28px rgba(31, 41, 55, 0.08),
+    0 1px 4px rgba(31, 41, 55, 0.06);
+}
+
+.btn-primary {
+  @apply px-4 py-2 rounded-xl text-white font-semibold transition;
+  background: linear-gradient(135deg, #1ec85a 0%, #0a8e43 55%, #0a7d3c 100%);
+  border: 1px solid rgba(10, 125, 60, 0.8);
+  box-shadow: 0 8px 20px rgba(10, 141, 67, 0.24);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #2cd164 0%, #10934a 55%, #0a7d3c 100%);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  @apply px-4 py-2 rounded-xl font-semibold text-green-900 transition;
+  background: #ffffff;
+  border: 1px solid rgba(107, 114, 128, 0.4);
+  box-shadow: 0 2px 8px rgba(31, 41, 55, 0.08);
+}
+
+.btn-secondary:hover {
+  background: #f9fafb;
+  transform: translateY(-1px);
+}
+
+header {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(20, 83, 45, 0.1);
+  box-shadow: var(--shadow-soft);
+}
+
+header .font-bold.text-udec-dark.text-lg {
+  color: var(--udec-dark) !important;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+header .text-sm.text-green-800 {
+  color: var(--text-700) !important;
+  font-weight: 600;
+}
+
+header .btn-secondary {
+  color: #fff;
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  border: 1px solid rgba(22, 163, 74, 0.35);
+  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.18);
+}
+
+header .btn-secondary:hover {
+  background: linear-gradient(135deg, #15803d, #16a34a);
+  transform: translateY(-1px);
+}
+
+main {
+  position: relative;
+}
+
+main::before {
+  content: none;
+}
+
+/* Bloques de horarios/rutas en blanco con borde gris suave */
+.rounded-xl.border.border-green-200.bg-green-50,
+.rounded-2xl.border.border-green-200.bg-green-50,
+.rounded-xl.border.border-green-100.bg-white,
+.rounded-2xl.border.border-green-100.bg-white {
+  background: var(--card-bg) !important;
+  border-color: var(--card-border) !important;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Inicio/Destino y bloques internos en rutas */
+.rounded-xl.border.bg-white {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(148, 163, 184, 0.35) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+}

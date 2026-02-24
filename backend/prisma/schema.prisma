@@ -1,0 +1,149 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  DRIVER
+  ADMIN
+}
+
+enum DriverApplicationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum DriverProfileStatus {
+  APPROVED
+  SUSPENDED
+}
+
+enum RouteStatus {
+  AVAILABLE
+  NOT_AVAILABLE
+  FULL
+}
+
+enum ReservationStatus {
+  ACTIVE
+  CANCELLED
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum VehicleType {
+  MOTO
+  CARRO
+}
+
+model User {
+  id                  Int                 @id @default(autoincrement())
+  role                Role
+  status              UserStatus          @default(ACTIVE)
+  username            String?             @unique
+  passwordHash        String?
+  passwordPlain       String?
+  fullName            String
+  phone               String
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+  driverProfile       DriverProfile?
+  reviewedApps        DriverApplication[] @relation("ReviewedApplications")
+  driverRoutes        Route[]             @relation("DriverRoutes")
+  studentReservations Reservation[]       @relation("StudentReservations")
+}
+
+model DriverApplication {
+  id                 Int                     @id @default(autoincrement())
+  fullName           String
+  phone              String
+  cedula             String
+  licencia           String
+  placa              String
+  vehicleType        VehicleType
+  seatCount          Int
+  vehicleDescription String
+  driverPhotoUrl     String
+  vehiclePhotoUrl    String
+  cedulaFileUrl      String
+  licenciaFileUrl    String
+  status             DriverApplicationStatus @default(PENDING)
+  reviewedAt         DateTime?
+  reviewedByAdminId  Int?
+  createdAt          DateTime                @default(now())
+
+  reviewedByAdmin User?         @relation("ReviewedApplications", fields: [reviewedByAdminId], references: [id])
+  driverProfile   DriverProfile?
+
+  @@index([status])
+}
+
+model DriverProfile {
+  id                 Int                 @id @default(autoincrement())
+  userId             Int                 @unique
+  applicationId      Int?                @unique
+  cedula             String
+  licencia           String
+  placa              String
+  vehicleType        VehicleType
+  seatCount          Int
+  vehicleDescription String
+  driverPhotoUrl     String
+  vehiclePhotoUrl    String
+  cedulaFileUrl      String
+  licenciaFileUrl    String
+  status             DriverProfileStatus @default(APPROVED)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  user        User               @relation(fields: [userId], references: [id])
+  application DriverApplication? @relation(fields: [applicationId], references: [id])
+
+  @@index([placa])
+}
+
+model Route {
+  id             Int         @id @default(autoincrement())
+  driverUserId   Int
+  origin         String
+  destination    String
+  dayDate        DateTime
+  time           String
+  description    String
+  capacityMax    Int
+  seatsAvailable Int
+  status         RouteStatus @default(AVAILABLE)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  driver       User          @relation("DriverRoutes", fields: [driverUserId], references: [id])
+  reservations Reservation[]
+
+  @@index([status])
+  @@index([dayDate])
+}
+
+model Reservation {
+  id            Int               @id @default(autoincrement())
+  routeId       Int
+  studentUserId Int
+  status        ReservationStatus @default(ACTIVE)
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  cancelledAt   DateTime?
+
+  route   Route @relation(fields: [routeId], references: [id])
+  student User  @relation("StudentReservations", fields: [studentUserId], references: [id])
+
+  @@index([routeId, status])
+  @@index([studentUserId, status])
+}
